@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grubun Tavsiyeleri</title>
+<style>
+:root{--bg:#eef1f3;--card:#fff;--ink:#17242d;--soft:#5b6b76;--acc:#0b6e69;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#121a20;--card:#1c272f;--ink:#edf2f4;--soft:#a3b2bc;--acc:#5cc8bf}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 14px}
+h1{margin:0 0 14px;font-size:1.7rem}
+input{width:100%;padding:14px;font:inherit;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--ink)}
+#liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+article{background:var(--card);border-radius:12px;overflow:hidden}
+img{width:100%;height:240px;object-fit:contain;background:#fff;display:block}
+article div{padding:12px}
+h2{margin:0 0 4px;font-size:1.05rem}
+p{margin:0;color:var(--soft)}
+a{display:inline-block;margin-top:10px;padding:9px 16px;border-radius:8px;background:var(--acc);color:var(--card);text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Grubun tavsiyeleri</h1>
+<input id="ara" type="search" placeholder="Ne arıyorsun? Örn. silecek" aria-label="Ürün ara">
+<div id="liste"></div>
+<p id="yok" hidden>Bu aramayla eşleşen ürün yok. Başka bir kelime deneyin.</p>
+</main>
+<script>
+// Yeni ürün eklemek için bir satır kopyalayıp değiştirin.
+// link: tırnakların arasına ürün adresini yapıştırın.
+const urunler = [
+  {ad:"Bosch Aerotwin silecek (Model Y Juniper)", etiket:"silecek tesla", resim:"silecek.jpg", not:"Almadan önce bağlantı tipini satıcıya sorun.", link:""},
+  {ad:"Förch P317 lastik bakım spreyi", etiket:"fitil kauçuk sprey", resim:"forch.jpg", not:"Kapı, sunroof ve bagaj fitilleri için.", link:""},
+];
+
+const sade = s => s.toLocaleLowerCase("tr");
+function goster(){
+  const q = sade(ara.value.trim());
+  const sonuc = urunler.filter(u => sade(u.ad+" "+u.etiket+" "+u.not).includes(q));
+  liste.innerHTML = sonuc.map(u => `<article><img src="${u.resim}" alt="${u.ad}"><div><h2>${u.ad}</h2><p>${u.not}</p>${u.link ? `<a href="${u.link}" target="_blank" rel="noopener">Ürüne git</a>` : ""}</div></article>`).join("");
+  yok.hidden = sonuc.length > 0;
+}
+ara.addEventListener("input", goster);
+goster();
+</script>
+</body>
+</html>
