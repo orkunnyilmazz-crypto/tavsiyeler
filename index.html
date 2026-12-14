@@ -21,6 +21,9 @@ p{margin:0;color:var(--soft)}
 a{display:inline-block;margin-top:10px;padding:9px 16px;border-radius:8px;background:var(--acc);color:var(--card);text-decoration:none}
 section{background:var(--card);border-radius:12px;padding:14px;margin-top:16px}
 ol{margin:0;padding-left:20px}li{margin-top:10px}li b{float:right}meter{display:block;width:100%}
+#liste img{cursor:zoom-in}
+dialog{border:0;padding:0;background:#fff;border-radius:10px;cursor:zoom-out}dialog::backdrop{background:#000c}
+dialog img{width:92vw;height:85vh}
 </style>
 </head>
 <body>
@@ -41,6 +44,7 @@ ol{margin:0;padding-left:20px}li{margin-top:10px}li b{float:right}meter{display:
 <div id="liste"></div>
 <p id="yok" hidden>Bu aramayla eşleşen ürün yok. Başka bir kelime deneyin.</p>
 </main>
+<dialog id="buyuk" aria-label="Büyük resim"><img id="buyukResim" alt=""></dialog>
 <script>
 // Yeni ürün eklemek için bir satır kopyalayıp değiştirin.
 // link: tırnakların arasına ürün adresini yapıştırın.
@@ -60,6 +64,13 @@ function goster(){
   yok.hidden = sonuc.length > 0 || anketVar;
 }
 ara.addEventListener("input", goster);
+liste.addEventListener("click", e => {
+  if (e.target.tagName !== "IMG") return;
+  buyukResim.src = e.target.src;
+  buyukResim.alt = e.target.alt;
+  buyuk.showModal();
+});
+buyuk.addEventListener("click", () => buyuk.close());
 goster();
 </script>
 </body>
