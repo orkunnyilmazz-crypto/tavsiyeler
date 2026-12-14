@@ -19,12 +19,25 @@ article div{padding:12px}
 h2{margin:0 0 4px;font-size:1.05rem}
 p{margin:0;color:var(--soft)}
 a{display:inline-block;margin-top:10px;padding:9px 16px;border-radius:8px;background:var(--acc);color:var(--card);text-decoration:none}
+section{background:var(--card);border-radius:12px;padding:14px;margin-top:16px}
+ol{margin:0;padding-left:20px}li{margin-top:10px}li b{float:right}meter{display:block;width:100%}
 </style>
 </head>
 <body>
 <main>
 <h1>Grubun tavsiyeleri</h1>
 <input id="ara" type="search" placeholder="Ne arıyorsun? Örn. silecek" aria-label="Ürün ara">
+<section id="anket">
+<h2>Kış lastiği anketi</h2>
+<ol>
+<li>Continental WinterContact TS 870 P <b>22 oy</b><meter max="22" value="22"></meter></li>
+<li>Goodyear UltraGrip Performance+ <b>22 oy</b><meter max="22" value="22"></meter></li>
+<li>Bridgestone Blizzak 6 <b>12 oy</b><meter max="22" value="12"></meter></li>
+<li>Continental WinterContact 8 S <b>7 oy</b><meter max="22" value="7"></meter></li>
+<li>Michelin Pilot Alpin PA4 <b>3 oy</b><meter max="22" value="3"></meter></li>
+<li>Pirelli Scorpion Winter Elect <b>2 oy</b><meter max="22" value="2"></meter></li>
+</ol>
+</section>
 <div id="liste"></div>
 <p id="yok" hidden>Bu aramayla eşleşen ürün yok. Başka bir kelime deneyin.</p>
 </main>
@@ -42,7 +55,9 @@ function goster(){
   const q = sade(ara.value.trim());
   const sonuc = urunler.filter(u => sade(u.ad+" "+u.etiket+" "+u.not).includes(q));
   liste.innerHTML = sonuc.map(u => `<article><img src="${u.resim}" alt="${u.ad}"><div><h2>${u.ad}</h2><p>${u.not}</p>${u.link ? `<a href="${u.link}" target="_blank" rel="noopener">Ürüne git</a>` : ""}</div></article>`).join("");
-  yok.hidden = sonuc.length > 0;
+  const anketVar = sade(anket.textContent).includes(q);
+  anket.hidden = !anketVar;
+  yok.hidden = sonuc.length > 0 || anketVar;
 }
 ara.addEventListener("input", goster);
 goster();
