@@ -24,6 +24,7 @@ ol{margin:0;padding-left:20px}li{margin-top:10px}li b{float:right}meter{display:
 #liste img{cursor:zoom-in}
 dialog{border:0;padding:0;background:#fff;border-radius:10px;cursor:zoom-out}dialog::backdrop{background:#000c}
 dialog img{width:92vw;height:85vh}
+h3{margin:12px 0 2px;font-size:.95rem;color:var(--acc)}article ul{margin:0;padding-left:18px;color:var(--soft)}article li{margin:2px 0}
 </style>
 </head>
 <body>
@@ -49,7 +50,8 @@ dialog img{width:92vw;height:85vh}
 // Yeni ürün eklemek için bir satır kopyalayıp değiştirin.
 // link: tırnakların arasına ürün adresini yapıştırın.
 const urunler = [
-  {ad:"Bosch Aerotwin silecek (Model Y Juniper)", etiket:"silecek tesla", resim:"silecek.jpg", not:"Almadan önce bağlantı tipini satıcıya sorun.", link:""},
+  {ad:"Silecek", etiket:"silecek bosch tesla model y juniper alfa romeo tonale", resim:"silecek.jpg", not:"", link:"",
+   gruplar:[{baslik:"", maddeler:["Model Y 2021-2024 : A102S","2022-2025 : A621S","Juniper 2025-2027 Aerotwin"]}]},
   {ad:"Förch P317 lastik bakım spreyi", etiket:"fitil kauçuk sprey", resim:"forch.jpg", not:"Kapı, sunroof ve bagaj fitilleri için.", link:""},
   {ad:"Orbis Clean Jett (500 ml)", etiket:"koltuk temizlik leke döşeme", resim:"jett.jpg", not:"Koltuk temizliği için. Önce görünmeyen bir yerde deneyin.", link:""},
   {ad:"Matte SnowSocks kar çorabı (Super-X)", etiket:"kar çorabı zincir lastik kış", resim:"karcorabi.jpg", not:"Lastik ölçünüze uygun bedeni seçin. Kış lastiğinin yerine geçmez.", link:""},
@@ -59,7 +61,7 @@ const sade = s => s.toLocaleLowerCase("tr");
 function goster(){
   const q = sade(ara.value.trim());
   const sonuc = urunler.filter(u => sade(u.ad+" "+u.etiket+" "+u.not).includes(q));
-  liste.innerHTML = sonuc.map(u => `<article><img src="${u.resim}" alt="${u.ad}"><div><h2>${u.ad}</h2><p>${u.not}</p>${u.link ? `<a href="${u.link}" target="_blank" rel="noopener">Ürüne git</a>` : ""}</div></article>`).join("");
+  liste.innerHTML = sonuc.map(u => `<article><img src="${u.resim}" alt="${u.ad}"><div><h2>${u.ad}</h2>${u.not ? `<p>${u.not}</p>` : ""}${(u.gruplar||[]).map(g => `${g.baslik ? `<h3>${g.baslik}</h3>` : ""}<ul>${g.maddeler.map(m => `<li>${m}</li>`).join("")}</ul>`).join("")}${u.link ? `<a href="${u.link}" target="_blank" rel="noopener">Ürüne git</a>` : ""}</div></article>`).join("");
   const anketVar = sade(anket.textContent).includes(q);
   anket.hidden = !anketVar;
   yok.hidden = sonuc.length > 0 || anketVar;
