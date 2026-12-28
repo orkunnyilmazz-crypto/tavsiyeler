@@ -24,13 +24,15 @@ ol{margin:0;padding-left:20px}li{margin-top:10px}li b{float:right}meter{display:
 #liste img{cursor:zoom-in}
 dialog{border:0;padding:0;background:#fff;border-radius:10px;cursor:zoom-out}dialog::backdrop{background:#000c}
 dialog img{width:92vw;height:85vh}
-h3{margin:12px 0 2px;font-size:.95rem;color:var(--acc)}article ul{margin:0;padding-left:18px;color:var(--soft)}article li{margin:2px 0}
+h3{margin:12px 0 2px;font-size:.95rem;color:var(--acc)}article ul,article ol{margin:0;padding-left:18px;color:var(--soft)}article li{margin:2px 0}
+#anket{font-size:.85rem;padding:10px 12px}#anket h2{font-size:1rem;margin:0 0 4px}#anket li{margin-top:6px}meter{height:8px}
 </style>
 </head>
 <body>
 <main>
 <h1>Grubun tavsiyeleri</h1>
 <input id="ara" type="search" placeholder="Ne arıyorsun? Örn. silecek" aria-label="Ürün ara">
+<div id="liste"></div>
 <section id="anket">
 <h2>Kış lastiği anketi</h2>
 <ol>
@@ -42,7 +44,6 @@ h3{margin:12px 0 2px;font-size:.95rem;color:var(--acc)}article ul{margin:0;paddi
 <li>Pirelli Scorpion Winter Elect <b>2 oy</b><meter max="22" value="2"></meter></li>
 </ol>
 </section>
-<div id="liste"></div>
 <p id="yok" hidden>Bu aramayla eşleşen ürün yok. Başka bir kelime deneyin.</p>
 </main>
 <dialog id="buyuk" aria-label="Büyük resim"><img id="buyukResim" alt=""></dialog>
@@ -50,6 +51,13 @@ h3{margin:12px 0 2px;font-size:.95rem;color:var(--acc)}article ul{margin:0;paddi
 // Yeni ürün eklemek için bir satır kopyalayıp değiştirin.
 // link: tırnakların arasına ürün adresini yapıştırın.
 const urunler = [
+  {ad:"Yeni Tesla alana dört tane tavsiye", etiket:"tesla uyku modu şarj pil güvenlik kokpit summon", resim:"", not:"", link:"",
+   gruplar:[{baslik:"", sirali:true, maddeler:[
+    "Güvenlik modunu kapat (ihtiyacın olursa mobil uygulamadan aç, arabadan açarsan hep açık kalır)",
+    "Kokpit aşırı ısınma korumasını kapat (gereksiz bir özellik)",
+    "Aksesuar gücünü kapat (ihtiyacın olunca açarsın, mobilden de kapatılabilir)",
+    "EAP geliştirilmiş otopilotu varsa, summon bekleme modunu kapat"]}],
+   alt:"Bunlardan herhangi biri açıksa araba asla uykuya dalmaz ve durduğu yerde günde %10’a yakın şarj yer."},
   {ad:"Silecek", etiket:"silecek bosch tesla model y juniper alfa romeo tonale", resim:"silecek.jpg", not:"", link:"",
    gruplar:[{baslik:"", maddeler:["Model Y 2021-2024 : A102S","2022-2025 : A621S","Juniper 2025-2027 Aerotwin"]}]},
   {ad:"Förch P317 lastik bakım spreyi", etiket:"fitil kauçuk sprey", resim:"forch.jpg", not:"Kapı, sunroof ve bagaj fitilleri için.", link:""},
@@ -61,7 +69,7 @@ const sade = s => s.toLocaleLowerCase("tr");
 function goster(){
   const q = sade(ara.value.trim());
   const sonuc = urunler.filter(u => sade(u.ad+" "+u.etiket+" "+u.not).includes(q));
-  liste.innerHTML = sonuc.map(u => `<article><img src="${u.resim}" alt="${u.ad}"><div><h2>${u.ad}</h2>${u.not ? `<p>${u.not}</p>` : ""}${(u.gruplar||[]).map(g => `${g.baslik ? `<h3>${g.baslik}</h3>` : ""}<ul>${g.maddeler.map(m => `<li>${m}</li>`).join("")}</ul>`).join("")}${u.link ? `<a href="${u.link}" target="_blank" rel="noopener">Ürüne git</a>` : ""}</div></article>`).join("");
+  liste.innerHTML = sonuc.map(u => `<article>${u.resim ? `<img src="${u.resim}" alt="${u.ad}">` : ""}<div><h2>${u.ad}</h2>${u.not ? `<p>${u.not}</p>` : ""}${(u.gruplar||[]).map(g => `${g.baslik ? `<h3>${g.baslik}</h3>` : ""}${g.sirali ? "<ol>" : "<ul>"}${g.maddeler.map(m => `<li>${m}</li>`).join("")}${g.sirali ? "</ol>" : "</ul>"}`).join("")}${u.alt ? `<p>${u.alt}</p>` : ""}${u.link ? `<a href="${u.link}" target="_blank" rel="noopener">Ürüne git</a>` : ""}</div></article>`).join("");
   const anketVar = sade(anket.textContent).includes(q);
   anket.hidden = !anketVar;
   yok.hidden = sonuc.length > 0 || anketVar;
