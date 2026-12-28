@@ -23,9 +23,10 @@ section{background:var(--card);border-radius:12px;padding:14px;margin-top:16px}
 ol{margin:0;padding-left:20px}li{margin-top:10px}li b{float:right}meter{display:block;width:100%}
 #liste img{cursor:zoom-in}
 dialog{border:0;padding:0;background:#fff;border-radius:10px;cursor:zoom-out}dialog::backdrop{background:#000c}
-dialog img{width:92vw;height:85vh}
+dialog img{width:92vw;height:85vh;object-fit:contain}
 h3{margin:12px 0 2px;font-size:.95rem;color:var(--acc)}article ul,article ol{margin:0;padding-left:18px;color:var(--soft)}article li{margin:2px 0}
 #anket{font-size:.85rem;padding:10px 12px}#anket h2{font-size:1rem;margin:0 0 4px}#anket li{margin-top:6px}meter{height:8px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-weight:600}article.genis{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -52,6 +53,20 @@ h3{margin:12px 0 2px;font-size:.95rem;color:var(--acc)}article ul,article ol{mar
 // Yeni ürün eklemek için bir satır kopyalayıp değiştirin.
 // link: tırnakların arasına ürün adresini yapıştırın.
 const urunler = [
+  {ad:"Araç alırken kontrol listesi", etiket:"tesla araç teslim alma kontrol liste ikinci el teslimat", resim:"", not:"Teslim alırken sırayla bakılacaklar. Açmak için aşağıya basın.", link:"",
+   detay:[
+    {baslik:"1. Dış kontroller (araca binmeden önce)", maddeler:[]},
+    {baslik:"1.1 Kaporta ve gövde", maddeler:["Boya farkı, dalga, çizik, ezik, vuruk kontrolü","Kapılar hizalı mı? Açılıp kapanması düzgün mü?","Frunk (ön bagaj) ve arka bagaj açılışı/kapanışı sorunsuz mu?","Camlar kırık, çatlak, leke veya hizasız mı?"]},
+    {baslik:"1.2 Lastik ve jantlar", maddeler:["Lastik markası: Continental mı Hankook mu?","Lastik ebadı: 255/45/R19","Jant çizikleri / hasar var mı?","Tesla ekranından lastik hava basıncı kontrolü"]},
+    {baslik:"1.3 Aydınlatmalar ve donanımlar", maddeler:["Farlar, sinyaller, stop lambaları çalışıyor mu?","Geri vites lambaları aktif mi?","Şarj portu düzgün açılıp kapanıyor mu?"]},
+    {baslik:"1.4 VIN ve etiket", maddeler:["Ön cam ve kapı içindeki şasi etiketi (VIN) kontrolü"]},
+    {baslik:"2. İç kontroller (araca bindikten sonra)", maddeler:[]},
+    {baslik:"2.1 Evraklar ve kimlik bilgileri", maddeler:["Geçici tescil belgesi verildi mi?","Araç km ne kadar? (Telegram botu ile sorgulanabilir)","VIN numarası ruhsatta, etikette ve uygulamayla eşleşiyor mu?","Ruhsat çıkarma adımları: Noter → Tescil"]},
+    {baslik:"2.2 Malzeme ve aksesuarlar", maddeler:["2 adet anahtar kartı teslim edildi mi?","USB bellek takılı mı?","Ev tipi şarj kablosu ve adaptör var mı?","İlk yardım seti, uyarı üçgeni, kullanım kitapçığı var mı?","Paspaslar ve bagaj altı/yan gözler eksiksiz mi?"]},
+    {baslik:"2.3 Koltuk ve döşeme kalitesi", maddeler:["Koltuklarda leke, kırışıklık, yırtık, dikiş hatası var mı?","Özellikle beyaz iç mekanda kapı içi döşemeler kumaş mı alcantara mı?"]},
+    {baslik:"2.4 Elektronik donanım testi", maddeler:["Orta ekran çalışıyor mu?","Tesla uygulamasına eşleşti mi, araç kilidini açabiliyor mu?","Camlar, ayna ayarları, koltuk ısıtıcıları, havalandırma testleri","Direksiyon, sürüş modu, rejeneratif fren ayarları","Vites geçişleri sorunsuz mu? Park modunda otomatik vitese geçiyor mu?","Ekran arızalarında üst vites seçici nerede? (Göster)","Kameralar (geri görüş, yan) çalışıyor mu?","USB girişleri ve 12V çıkış aktif mi?","Acil durumda manuel kapı açma kolu gösterimi"]},
+    {baslik:"2.5 Ses sistemi testi", maddeler:["Telifsiz müzik açarak 9 hoparlörlü ses sistemi testi","Ses dengesi (ön-arka, sağ-sol) kontrolü","Boğukluk, cızırtı, hoparlör çalışmaması var mı?"]}
+   ]},
   {ad:"Yeni Tesla alana dört tane tavsiye", etiket:"tesla uyku modu şarj pil güvenlik kokpit summon", resim:"", not:"", link:"",
    gruplar:[{baslik:"", sirali:true, maddeler:[
     "Güvenlik modunu kapat (ihtiyacın olursa mobil uygulamadan aç, arabadan açarsan hep açık kalır)",
@@ -66,11 +81,14 @@ const urunler = [
   {ad:"Matte SnowSocks kar çorabı (Super-X)", etiket:"kar çorabı zincir lastik kış", resim:"karcorabi.jpg", not:"Lastik ölçünüze uygun bedeni seçin. Kış lastiğinin yerine geçmez.", link:""},
 ];
 
+function gruplariYaz(gr){
+  return gr.map(g => `${g.baslik ? `<h3>${g.baslik}</h3>` : ""}${g.maddeler.length ? `${g.sirali ? "<ol>" : "<ul>"}${g.maddeler.map(m => `<li>${m}</li>`).join("")}${g.sirali ? "</ol>" : "</ul>"}` : ""}`).join("");
+}
 const sade = s => s.toLocaleLowerCase("tr");
 function goster(){
   const q = sade(ara.value.trim());
   const sonuc = urunler.filter(u => sade(u.ad+" "+u.etiket+" "+u.not).includes(q));
-  liste.innerHTML = sonuc.map(u => `<article>${u.resim ? `<img src="${u.resim}" alt="${u.ad}">` : ""}<div><h2>${u.ad}</h2>${u.not ? `<p>${u.not}</p>` : ""}${(u.gruplar||[]).map(g => `${g.baslik ? `<h3>${g.baslik}</h3>` : ""}${g.sirali ? "<ol>" : "<ul>"}${g.maddeler.map(m => `<li>${m}</li>`).join("")}${g.sirali ? "</ol>" : "</ul>"}`).join("")}${u.alt ? `<p>${u.alt}</p>` : ""}${u.link ? `<a href="${u.link}" target="_blank" rel="noopener">Ürüne git</a>` : ""}</div></article>`).join("");
+  liste.innerHTML = sonuc.map(u => `<article${u.detay ? ' class="genis"' : ""}>${u.resim ? `<img src="${u.resim}" alt="${u.ad}">` : ""}<div><h2>${u.ad}</h2>${u.not ? `<p>${u.not}</p>` : ""}${gruplariYaz(u.gruplar||[])}${u.detay ? `<details><summary>Tam listeyi aç</summary>${gruplariYaz(u.detay)}</details>` : ""}${u.alt ? `<p>${u.alt}</p>` : ""}${u.link ? `<a href="${u.link}" target="_blank" rel="noopener">Ürüne git</a>` : ""}</div></article>`).join("");
   const anketVar = sade(anket.textContent).includes(q);
   anket.hidden = !anketVar;
   yok.hidden = sonuc.length > 0 || anketVar;
