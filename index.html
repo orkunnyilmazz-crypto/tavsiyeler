@@ -81,6 +81,7 @@ const urunler = [
   {ad:"Tesla kamera kaydı silindiyse nasıl geri getirilir", etiket:"tesla kamera kayıt kaza usb torpido disk drill video silinen geri getirme sentry", resim:"", link:"",
    not:"Grupta bir arkadaşımız kaza geçirdi. Kazadan yaklaşık yarım saat sonra arabaya tekrar bindiğinde kamera kayıtlarında sadece son 15 dakika vardı, kaza anı listelenmiyordu. Ciddi bir kaza olmadığı için otomatik kayıt da alınmamıştı. Tesla kayıt konusunda deneyimli kaynaklardan öğrendiği yönlendirmeyle torpidodaki USB belleği bilgisayara taktı ve “Disk Drill Media Recovery” programıyla silinen dosyaları geri getirdi. Kaza anına 4 kamera videosuyla ulaştı (toplam 3.500 video geri geldi)."},
   {ad:"Tesla Model Y / Juniper bakım rehberi (0-200.000 km)", etiket:"tesla bakım servis yağ filtre fren hidrolik lastik rotasyon km", resim:"bakim-rehberi.jpg", uzun:true, not:"", link:""},
+  {ad:"Tesla Model Y servis aralıkları", etiket:"tesla servis bakım aralık fren sıvısı kabin filtresi hepa silecek lastik kaliper", resim:"servis-araliklari.jpg", yatay:true, not:"", link:""},
   {ad:"Tesla Model Y Standard ekolayzır ayarı", etiket:"tesla ses sistemi ekolayzır bas tiz müzik ayar", resim:"ekolayzir.jpg", link:"",
    not:"Popüler olmayan görüş: Model Y Standard'daki ses sistemi çok iyi. Ekolayzırla biraz deney yaptım, ses artık çok daha net geliyor. Üstelik tam premium ses sistemi olmadan. Bu ayarları bir deneyin."},
   {marka:"Bosch", ad:"Bosch Silecek", etiket:"silecek bosch tesla model y juniper alfa romeo tonale", resim:"silecek.jpg", not:"", link:"",
@@ -100,7 +101,7 @@ const sade = s => s.toLocaleLowerCase("tr");
 function goster(){
   const q = sade(ara.value.trim());
   const sonuc = urunler.filter(u => sade(u.ad+" "+u.etiket+" "+u.not).includes(q));
-  liste.innerHTML = sonuc.map(u => `<article${u.detay ? ' class="genis"' : ""}>${u.resim ? `<img src="${u.resim}" alt="${u.ad}"${u.uzun ? ' style="height:300px;object-fit:cover;object-position:top"' : ""}>` : ""}<div><h2>${u.marka ? u.ad.replace(u.marka, `<span class="marka">${u.marka}</span>`) : u.ad}</h2>${u.not ? `<p>${u.not}</p>` : ""}${gruplariYaz(u.gruplar||[])}${u.detay ? `<details><summary>Tam listeyi aç</summary>${gruplariYaz(u.detay)}</details>` : ""}${u.alt ? `<p>${u.alt}</p>` : ""}${u.link ? `<a href="${u.link}" target="_blank" rel="noopener">Ürüne git</a>` : ""}</div></article>`).join("");
+  liste.innerHTML = sonuc.map(u => `<article${u.detay ? ' class="genis"' : ""}>${u.resim ? `<img src="${u.resim}" alt="${u.ad}"${u.uzun ? ' style="height:300px;object-fit:cover;object-position:top"' : ""}${u.yatay ? ' style="height:auto"' : ""}>` : ""}<div><h2>${u.marka ? u.ad.replace(u.marka, `<span class="marka">${u.marka}</span>`) : u.ad}</h2>${u.not ? `<p>${u.not}</p>` : ""}${gruplariYaz(u.gruplar||[])}${u.detay ? `<details><summary>Tam listeyi aç</summary>${gruplariYaz(u.detay)}</details>` : ""}${u.alt ? `<p>${u.alt}</p>` : ""}${u.link ? `<a href="${u.link}" target="_blank" rel="noopener">Ürüne git</a>` : ""}</div></article>`).join("");
   const anketVar = sade(anket.textContent).includes(q);
   anket.hidden = !anketVar;
   yok.hidden = sonuc.length > 0 || anketVar;
